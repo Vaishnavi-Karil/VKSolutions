@@ -10,21 +10,50 @@ export default function Contact() {
     message: ''
   });
 
+  const [status, setStatus] = useState({ state: 'idle', message: '' });
+
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData(prev => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    alert(`Enquiry Sent!\n\nName: ${formData.name}\nEmail: ${formData.email}\nService: ${formData.projectType}\nBudget: ${formData.budget}\nMessage: ${formData.message}\n\nThank you for your enquiry. We will get back to you within 12 hours.`);
-    setFormData({
-      name: '',
-      email: '',
-      projectType: 'Custom Software Development',
-      budget: '$50,000 - $100,000',
-      message: ''
-    });
+    setStatus({ state: 'sending', message: 'Sending your enquiry...' });
+    try {
+      const res = await fetch('https://formsubmit.co/ajax/vaishnavigkaril@gmail.com', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json'
+        },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          service: formData.projectType,
+          budget: formData.budget,
+          message: formData.message,
+          _subject: `Portfolio Enquiry from ${formData.name}`
+        })
+      });
+      if (!res.ok) throw new Error('Submission failed');
+      setStatus({
+        state: 'success',
+        message: 'Enquiry sent successfully! Thank you — we will reply within 12 hours.'
+      });
+      setFormData({
+        name: '',
+        email: '',
+        projectType: 'Custom Software Development',
+        budget: '$50,000 - $100,000',
+        message: ''
+      });
+    } catch {
+      setStatus({
+        state: 'error',
+        message: 'Could not send automatically. Please email vaishnavigkaril@gmail.com directly.'
+      });
+    }
   };
 
   return (
@@ -76,7 +105,7 @@ export default function Contact() {
             
             <div style={{ display: 'flex', gap: '20px', justifyContent: 'center', flexWrap: 'wrap' }}>
               <a 
-                href="tel:+18005550199" 
+                href="tel:+919111706639" 
                 style={{
                   background: 'linear-gradient(135deg, #ffb785 0%, #db761f 100%)',
                   color: '#301400',
@@ -102,11 +131,11 @@ export default function Contact() {
                 }}
               >
                 <span className="material-symbols-outlined text-[20px]">phone</span>
-                Call Now: +1 (800) 555-0199
+                Call Now: +91 9111706639
               </a>
               
               <a 
-                href="https://wa.me/18005550199" 
+                href="https://wa.me/919111706639" 
                 target="_blank"
                 rel="noreferrer"
                 style={{
@@ -158,7 +187,7 @@ export default function Contact() {
                   <span className="material-symbols-outlined text-primary">mail</span>
                   <div>
                     <div style={{ fontSize: '12px', color: 'var(--outline)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Email Address</div>
-                    <a href="mailto:info@vksoftwaresolutions.com" style={{ color: 'var(--on-surface)', textDecoration: 'none', fontWeight: '500' }}>info@vksoftwaresolutions.com</a>
+                    <a href="mailto:vaishnavigkaril@gmail.com" style={{ color: 'var(--on-surface)', textDecoration: 'none', fontWeight: '500' }}>vaishnavigkaril@gmail.com</a>
                   </div>
                 </li>
                 
@@ -186,7 +215,7 @@ export default function Contact() {
               {/* Social links */}
               <div style={{ marginTop: '32px', display: 'flex', gap: '12px' }}>
                 <a 
-                  href="https://github.com" 
+                  href="https://github.com/Vaishnavi-Karil" 
                   target="_blank" 
                   rel="noreferrer" 
                   style={{
@@ -213,7 +242,7 @@ export default function Contact() {
                   <span className="material-symbols-outlined text-[20px]">share</span>
                 </a>
                 <a 
-                  href="mailto:info@vksoftwaresolutions.com" 
+                  href="mailto:vaishnavigkaril@gmail.com" 
                   style={{
                     display: 'flex',
                     alignItems: 'center',
@@ -343,9 +372,24 @@ export default function Contact() {
                   ></textarea>
                 </div>
 
+                {status.message && (
+                  <div style={{
+                    marginBottom: '16px',
+                    padding: '12px 14px',
+                    borderRadius: '8px',
+                    fontSize: '14px',
+                    background: status.state === 'error' ? 'rgba(239, 68, 68, 0.12)' : 'rgba(34, 197, 94, 0.12)',
+                    border: `1px solid ${status.state === 'error' ? 'rgba(239, 68, 68, 0.4)' : 'rgba(34, 197, 94, 0.4)'}`,
+                    color: 'var(--on-surface)'
+                  }}>
+                    {status.message}
+                  </div>
+                )}
+
                 <button 
                   className={styles.submitBtn} 
                   type="submit"
+                  disabled={status.state === 'sending'}
                   style={{
                     background: 'rgba(255, 255, 255, 0.05)',
                     border: '1px solid rgba(255, 255, 255, 0.1)',

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e1b4b"/>
+    </linearGradient>
+    <linearGradient id="acc" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#a78bfa"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="420" rx="16" fill="url(#bg)"/>
+  <rect x="28" y="28" width="744" height="52" rx="10" fill="#1e293b" stroke="#334155"/>
+  <circle cx="54" cy="54" r="7" fill="#ef4444"/>
+  <circle cx="76" cy="54" r="7" fill="#f59e0b"/>
+  <circle cx="98" cy="54" r="7" fill="#22c55e"/>
+  <text x="130" y="59" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700">ShopEase — E-Commerce &amp; Retail ERP Architecture</text>
+  <rect x="28" y="100" width="230" height="140" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-opacity="0.4"/>
+  <text x="48" y="135" fill="#38bdf8" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">API GATEWAY &amp; AUTH</text>
+  <text x="48" y="162" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12">• Node.js + Express.js</text>
+  <text x="48" y="184" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12">• JWT RBAC Middleware</text>
+  <text x="48" y="206" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12">• Helmet, CORS &amp; Rate Limit</text>
+  <rect x="285" y="100" width="230" height="140" rx="12" fill="#1e293b" stroke="#a78bfa" stroke-opacity="0.4"/>
+  <text x="305" y="135" fill="#a78bfa" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">CORE COMMERCE MODULES</text>
+  <text x="305" y="162" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12">• Hierarchical Categories</text>
+  <text x="305" y="184" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12">• Atomic Cart &amp; Checkout</text>
+  <text x="305" y="206" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12">• Order &amp; Inventory Tracking</text>
+  <rect x="542" y="100" width="230" height="140" rx="12" fill="#1e293b" stroke="#34d399" stroke-opacity="0.4"/>
+  <text x="562" y="135" fill="#34d399" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">DATA &amp; INFRASTRUCTURE</text>
+  <text x="562" y="162" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12">• MongoDB + Mongoose</text>
+  <text x="562" y="184" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12">• Redis Caching Layer</text>
+  <text x="562" y="206" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12">• Docker Compose Ready</text>
+  <rect x="28" y="264" width="744" height="124" rx="12" fill="#0b1120" stroke="#334155"/>
+  <text x="48" y="298" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">Key Engineering Metrics</text>
+  <rect x="48" y="318" width="160" height="48" rx="8" fill="#1e293b"/>
+  <text x="64" y="340" fill="#38bdf8" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">&lt; 50ms</text>
+  <text x="64" y="357" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11">Indexed Query Latency</text>
+  <rect x="228" y="318" width="160" height="48" rx="8" fill="#1e293b"/>
+  <text x="244" y="340" fill="#a78bfa" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">JWT RBAC</text>
+  <text x="244" y="357" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11">Role-Based Access</text>
+  <rect x="408" y="318" width="160" height="48" rx="8" fill="#1e293b"/>
+  <text x="424" y="340" fill="#34d399" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">RFC 7807</text>
+  <text x="424" y="357" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11">Standard Error Format</text>
+  <rect x="588" y="318" width="164" height="48" rx="8" fill="url(#acc)"/>
+  <text x="615" y="347" fill="#0f172a" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">Dockerized ERP</text>
+</svg>
