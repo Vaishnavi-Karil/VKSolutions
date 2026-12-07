@@ -1,0 +1,23 @@
+name: Mirror VKSolutions to Business GitHub
+
+on:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Push mirror to Business GitHub account
+        if: ${{ secrets.BUSINESS_GH_TOKEN != '' && secrets.BUSINESS_REPO != '' }}
+        env:
+          TOKEN: ${{ secrets.BUSINESS_GH_TOKEN }}
+          TARGET_REPO: ${{ secrets.BUSINESS_REPO }}
+        run: |
+          git remote add business "https://x-access-token:${TOKEN}@github.com/${TARGET_REPO}.git"
+          git push business HEAD:refs/heads/master --force

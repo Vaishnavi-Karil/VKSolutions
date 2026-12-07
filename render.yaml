@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: vksolutions-web
+    runtime: docker
+    dockerfilePath: ./client/Dockerfile
+    dockerContext: ./client
+    envVars:
+      - key: NODE_ENV
+        value: production

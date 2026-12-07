@@ -1,0 +1,8 @@
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+  - job_name: 'vksolutions_nginx'
+    metrics_path: '/stub_status'
+    static_configs:
+      - targets: ['nginx:80']
